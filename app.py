@@ -31,8 +31,26 @@ st.markdown("""
 <style>
 
 /* GLOBAL */
-#MainMenu, footer, header {
+#MainMenu, footer {
     visibility: hidden;
+}
+
+/* Keep Streamlit header visible */
+header {
+    visibility: visible;
+}
+
+/* Sidebar toggle button */
+[data-testid="stSidebarCollapsedControl"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    display: block !important;
 }
 
 .stApp,
