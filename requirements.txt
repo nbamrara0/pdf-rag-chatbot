@@ -5,3 +5,7 @@ langchain_community
 langchain_huggingface
 streamlit
 langchain-openai
+sentence-transformers
+faiss-cpu
+pypdf
+python-dotenv
