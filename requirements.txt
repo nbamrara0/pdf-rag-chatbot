@@ -1,0 +1,5 @@
+langchain
+python-dotenv
+Streamlit
+langchain_community
+langchain_huggingface
