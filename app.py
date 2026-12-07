@@ -204,8 +204,9 @@ header {
 }
 
 /* NUMBER BADGES */
-[data-testid="stMetricValue"] {
-    color: #000000 !important;
+[data-testid="stSidebar"] {
+    background: #ffffff !important;
+    border-right: 1px solid #dddddd;
 }
 
 /* DIVIDER */
@@ -221,6 +222,56 @@ hr {
 ::-webkit-scrollbar-thumb {
     background: #bbbbbb;
     border-radius: 10px;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+@media only screen and (max-width: 768px) {
+
+    .stApp {
+        width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    [data-testid="stMain"] {
+        width: 100% !important;
+    }
+
+    .block-container {
+        max-width: 100% !important;
+        padding: 1rem 0.8rem 6rem 0.8rem !important;
+    }
+
+    .main-title {
+        font-size: 25px !important;
+        margin-top: 30px !important;
+        margin-bottom: 15px !important;
+    }
+
+    .subtitle {
+        font-size: 14px !important;
+    }
+
+    [data-testid="stChatMessage"] {
+        padding: 10px 2px !important;
+    }
+
+    [data-testid="stChatMessageContent"] {
+        font-size: 14px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    [data-testid="stChatInput"] {
+        width: 100% !important;
+    }
+
+    [data-testid="stSidebar"] {
+        max-width: 85vw !important;
+    }
+
+    [data-testid="stSidebarCollapsedControl"] {
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
 }
 
 </style>
