@@ -1,0 +1,22 @@
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# Generated files
+*.faiss
+*.pkl
+*.joblib
+*.h5
+
+# IDE
+.vscode/
+.env
