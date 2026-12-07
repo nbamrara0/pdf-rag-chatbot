@@ -300,20 +300,7 @@ def load_vectorstore(uploaded_file=None):
 
     all_docs = []
 
-    # 1. Load Default PDF
-    default_pdf = (
-        "data/Python_DSA_ML_NLP_DeepLearning_GenerativeAI_Complete_Guide.pdf"
-    )
-
-    default_loader = PyPDFLoader(default_pdf)
-    default_docs = default_loader.load()
-
-    for doc in default_docs:
-        doc.metadata["source_name"] = "Default Python Guide"
-
-    all_docs.extend(default_docs)
-
-    # 2. Load User Uploaded PDF
+    # 1. Load PDF
     if uploaded_file is not None:
 
         with tempfile.NamedTemporaryFile(
@@ -325,25 +312,35 @@ def load_vectorstore(uploaded_file=None):
             temp_path = temp_file.name
 
         try:
-            user_loader = PyPDFLoader(temp_path)
-            user_docs = user_loader.load()
+            loader = PyPDFLoader(temp_path)
+            all_docs = loader.load()
 
-            for doc in user_docs:
+            for doc in all_docs:
                 doc.metadata["source_name"] = uploaded_file.name
-
-            all_docs.extend(user_docs)
 
         finally:
             if os.path.exists(temp_path):
                 os.remove(temp_path)
 
+    else:
+        # Load default PDF only when no upload exists
+        default_pdf = (
+            "data/Python_DSA_ML_NLP_DeepLearning_GenerativeAI_Complete_Guide.pdf"
+        )
+
+        loader = PyPDFLoader(default_pdf)
+        all_docs = loader.load()
+
+        for doc in all_docs:
+            doc.metadata["source_name"] = "Default Python Guide"
+
     # 3. Split Documents
-    splitter = RecursiveCharacterTextSplitter(
-        chunk_size=500,
-        chunk_overlap=100
+    text_splitter = RecursiveCharacterTextSplitter(
+        chunk_size=1000,
+        chunk_overlap=150
     )
 
-    chunks = splitter.split_documents(all_docs)
+    chunks = text_splitter.split_documents(all_docs)
 
     # 4. Embeddings
     embeddings = load_embeddings()
@@ -399,7 +396,7 @@ def ask_question(question, vectorstore, llm):
 
     docs = vectorstore.similarity_search(
         question,
-        k=3
+        k=6
     )
 
     context = "\n\n".join(
