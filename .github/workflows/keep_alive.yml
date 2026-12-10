@@ -9,8 +9,13 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+
     steps:
       - name: Check Streamlit App
         run: |
-          curl -fLsS --max-time 60 \
-          https://intelligent-pdf-chatbot.streamlit.app/
+          curl -sS \
+            -D - \
+            -o /dev/null \
+            --max-time 30 \
+            -w "\nHTTP Status: %{http_code}\n" \
+            "https://intelligent-pdf-chatbot.streamlit.app/"
