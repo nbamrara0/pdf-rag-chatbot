@@ -11,11 +11,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check Streamlit App
+      - name: Check Streamlit Health
         run: |
           curl -sS \
             -D - \
             -o /dev/null \
             --max-time 30 \
             -w "\nHTTP Status: %{http_code}\n" \
-            "https://intelligent-pdf-chatbot.streamlit.app/"
+            "https://intelligent-pdf-chatbot.streamlit.app/~/+/_stcore/health"
