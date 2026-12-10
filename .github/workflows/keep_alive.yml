@@ -1,0 +1,16 @@
+
+name: PDF Chatbot Health Check
+
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Streamlit App
+        run: |
+          curl -fLsS --max-time 60 \
+          https://intelligent-pdf-chatbot.streamlit.app/
